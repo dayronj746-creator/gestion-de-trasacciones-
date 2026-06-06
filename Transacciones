@@ -1,0 +1,37 @@
+CREATE TABLE usuario (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(50),
+    apellido VARCHAR(50),
+    email VARCHAR(100) UNIQUE
+);
+
+CREATE TABLE cuenta (
+    id SERIAL PRIMARY KEY,
+    usuario_id INT REFERENCES usuario(id),
+    monto NUMERIC(10,2) CHECK (monto >= 0)
+); 
+SELECT tablename
+FROM pg_tables
+WHERE schemaname = 'public';
+INSERT INTO usuario (nombre, apellido, email)VALUES
+('juan', 'rodrigues', 'juan@gmail.com'),
+('esther', 'perez', 'esther@gmail.com');
+INSERT INTO cuenta (usuario_id, monto) VALUES
+(1, 2000.00),
+(2, 700.00); 
+
+select * from usuario;
+
+select * from cuenta;
+
+
+BEGIN;
+
+UPDATE cuenta SET monto = monto - 500 WHERE usuario_id = 1;
+
+UPDATE cuenta SET monto = monto + 500 WHERE ususario_id = 2;
+COMMIT;
+
+select * FROM cuenta;
+
+
